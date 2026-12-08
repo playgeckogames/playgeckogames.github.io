@@ -7,7 +7,8 @@
 "Platane/snk": "no open-source license",
 "_last_added": [
 "game78",
-"game79"
+"game79",
+"game80"
 ],
 "abozanona/pacman-contribution-graph": "no open-source license",
 "boyan01/flutter-tetris": "no open-source license",
@@ -19,6 +20,7 @@
 "luciopanepinto/pacman": "needs online servers (multiplayer/accounts)",
 "mumuy/pacman": "added",
 "openfrontio/OpenFrontIO": "too big (1238 MB)",
+"pengfeiw/vue-hextris": "added",
 "phaserjs/phaser": "skipped (not a good game)",
 "phaserjs/phaser-ce": "skipped (not a good game)",
 "pxvr-official/1": "no open-source license",

@@ -79,5 +79,6 @@
 {"id":"game78","title":"shapez.io","category":"Puzzle","desc":"Build factories that cut, paint, and stack shapes to meet growing demands. Expand your base and watch production lines grow into a glowing machine.","img":"images/shapez-io.png","new":true},
 {"id":"game79","title":"Pac-Man","category":"Arcade","desc":"Guide the yellow chomper through mazes, eating every dot while dodging ghosts. Grab power pellets, then chase the ghosts for bonus points!","img":"images/logo200.png","new":true},
 {"id":"game80","title":"Hextris","category":"Puzzle","desc":"Rotate the hexagon to match falling colored blocks before they pile up. Chain combos for huge scores and survive the speed!","img":"images/logo200.png","new":true},
-{"id":"game81","title":"Blockrain Tetris","category":"Puzzle","desc":"Stack falling tetrominoes, clear full lines, and keep the board from overflowing. Speed up as you level, and see how long you can last!","img":"images/blockrain-js.png","new":true}
+{"id":"game81","title":"Blockrain Tetris","category":"Puzzle","desc":"Stack falling tetrominoes, clear full lines, and keep the board from overflowing. Speed up as you level, and see how long you can last!","img":"images/blockrain-js.png","new":true},
+{"id":"game82","title":"Hypersomnia","category":"Action","desc":"Battle online in this fast top-down shooter with guns and grenades. Play in your browser and climb to the top of the scoreboard!","img":"images/hypersomnia.gif","new":true}
 ]

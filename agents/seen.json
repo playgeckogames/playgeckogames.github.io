@@ -6,7 +6,8 @@
 "Metroxe/one-html-page-challenge": "no open-source license",
 "Platane/snk": "no open-source license",
 "_last_added": [
-"game78"
+"game78",
+"game79"
 ],
 "abozanona/pacman-contribution-graph": "no open-source license",
 "boyan01/flutter-tetris": "no open-source license",
@@ -16,6 +17,7 @@
 "liyupi/daxigua": "no open-source license",
 "liyupi/yulegeyu": "no open-source license",
 "luciopanepinto/pacman": "needs online servers (multiplayer/accounts)",
+"mumuy/pacman": "added",
 "openfrontio/OpenFrontIO": "too big (1238 MB)",
 "phaserjs/phaser": "skipped (not a good game)",
 "phaserjs/phaser-ce": "skipped (not a good game)",

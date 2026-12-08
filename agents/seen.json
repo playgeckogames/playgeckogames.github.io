@@ -1,0 +1,26 @@
+{
+"Code-Bullet/PacmanGame": "no open-source license",
+"FreezingMoon/AncientBeast": "no index.html (needs building or not a web game)",
+"Hextris/hextris": "no open-source license",
+"Krypto-etox/hextris-game": "no open-source license",
+"Metroxe/one-html-page-challenge": "no open-source license",
+"Platane/snk": "no open-source license",
+"_last_added": [
+"game78"
+],
+"abozanona/pacman-contribution-graph": "no open-source license",
+"boyan01/flutter-tetris": "no open-source license",
+"chynl/snake": "no index.html (needs building or not a web game)",
+"egret-labs/egret-core": "no open-source license",
+"gamedev-skills/awesome-gamedev-agent-skills": "skipped (not a good game)",
+"liyupi/daxigua": "no open-source license",
+"liyupi/yulegeyu": "no open-source license",
+"luciopanepinto/pacman": "needs online servers (multiplayer/accounts)",
+"openfrontio/OpenFrontIO": "too big (1238 MB)",
+"phaserjs/phaser": "skipped (not a good game)",
+"phaserjs/phaser-ce": "skipped (not a good game)",
+"pxvr-official/1": "no open-source license",
+"tobspr-games/shapez.io": "added",
+"vietnh1009/Flappy-bird-deep-Q-learning-pytorch": "no index.html (needs building or not a web game)",
+"yujqiao/DungeonRush": "no index.html (needs building or not a web game)"
+}

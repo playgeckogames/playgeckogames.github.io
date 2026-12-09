@@ -77,5 +77,6 @@
 {"id":"game76","title":"Portal Flash","category":"Puzzle","desc":"Test your spatial logic as you place entrance and exit portals to solve mind-bending physics tests and reach the exit chamber!","img":"images/logo200.png"},
 {"id":"game77","title":"Indian Truck Simulator","category":"Racing","desc":"Navigate rugged hills, bumpy off-road trails, and busy highways in a heavy cargo rig! Deliver your freight safely before time runs out to unlock new trucks.","img":"images/oip.webp"},
 {"id":"game78","title":"The Backrooms: Level 0","category":"Horror","desc":"Wander the eerie halls and read glowing terminals to keep your sanity. Answer five questions right to escape before something finds you.","img":"images/backroom_level_0.png","new":true},
-{"id":"game79","title":"Harness Hollow","category":"Other","desc":"Plant crops and grow your own cozy 3D farm in the browser. Team up with a friend in this peaceful co-op farming adventure.","img":"images/harvest-hollow.png","new":true}
+{"id":"game79","title":"Harness Hollow","category":"Other","desc":"Plant crops and grow your own cozy 3D farm in the browser. Team up with a friend in this peaceful co-op farming adventure.","img":"images/harvest-hollow.png","new":true},
+{"id":"game80","title":"The Binding","category":"Arcade","desc":"Descend twelve floors, beat thirteen bosses, and collect items that change how you shoot. Every run is different, so each room brings a fresh surprise!","img":"images/binding-of-isaac-webgame.png","new":true}
 ]

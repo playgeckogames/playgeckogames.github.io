@@ -80,5 +80,6 @@
 {"id":"game79","title":"Harness Hollow","category":"Other","desc":"Plant crops and grow your own cozy 3D farm in the browser. Team up with a friend in this peaceful co-op farming adventure.","img":"images/harvest-hollow.png","new":true},
 {"id":"game80","title":"The Binding","category":"Arcade","desc":"Descend twelve floors, beat thirteen bosses, and collect items that change how you shoot. Every run is different, so each room brings a fresh surprise!","img":"images/binding-of-isaac-webgame.png","new":true},
 {"id":"game81","title":"Javascript Tetris","category":"Puzzle","desc":"Clear falling blocks by completing full rows before the stack reaches the top. Speed climbs with every line, so how long can you last?","img":"images/javascript-tetris.png","new":true},
-{"id":"game82","title":"Catch The Cat","category":"Puzzle","desc":"Click dots to wall the cat in before it escapes the grid. Every move is a clever puzzle, so plan your blockades carefully.","img":"images/phaser-catch-the-cat.png","new":true}
+{"id":"game82","title":"Catch The Cat","category":"Puzzle","desc":"Click dots to wall the cat in before it escapes the grid. Every move is a clever puzzle, so plan your blockades carefully.","img":"images/phaser-catch-the-cat.png","new":true},
+{"id":"game83","title":"Star Battle","category":"Arcade","desc":"Pilot your spaceship through space battles, blasting enemies while managing your fuel. Grab falling fuel bottles to refill before your tank runs dry.","img":"images/star-battle.png","new":true}
 ]

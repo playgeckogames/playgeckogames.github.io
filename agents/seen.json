@@ -58,7 +58,8 @@
 "game78",
 "game79",
 "game80",
-"game81"
+"game81",
+"game82"
 ],
 "aaron5670/PokeMMO-Online-Realtime-Multiplayer-Game": "engine, tool or tutorial, not a game",
 "abozanona/pacman-contribution-graph": "no open-source license",
@@ -98,6 +99,7 @@
 "fjaeckel/seriesoftubes": "test failed: missing files (needs building?): nunito-latin.woff2, baloo-2-latin.woff2, site.webmanifest",
 "gabtoschi/letreco": "test failed: missing files (needs building?): main.bfa3966c.css, main.e6250dcf.js, manifest.json",
 "gamedev-skills/awesome-gamedev-agent-skills": "engine, tool or tutorial, not a game",
+"ganlvtech/phaser-catch-the-cat": "added",
 "geckosio/phaser-on-nodejs": "no index.html (needs building or not a web game)",
 "giongto35/gowog": "engine, tool or tutorial, not a game",
 "he-is-talha/html-css-javascript-games": "test failed: blank screen",

@@ -60,7 +60,8 @@
 "game80",
 "game81",
 "game82",
-"game83"
+"game83",
+"game84"
 ],
 "aaron5670/PokeMMO-Online-Realtime-Multiplayer-Game": "engine, tool or tutorial, not a game",
 "abozanona/pacman-contribution-graph": "no open-source license",
@@ -105,6 +106,7 @@
 "geckosio/phaser-on-nodejs": "no index.html (needs building or not a web game)",
 "giongto35/gowog": "engine, tool or tutorial, not a game",
 "he-is-talha/html-css-javascript-games": "test failed: blank screen",
+"henshmi/Classic-Pool-Game": "added",
 "hexianWeb/Third-Person-MC": "source code that must be built first",
 "ill-inc/biomes-game": "engine, tool or tutorial, not a game",
 "jaankdd6-rgb/bunny-hopping-mod": "boss said no: a website, not a game",

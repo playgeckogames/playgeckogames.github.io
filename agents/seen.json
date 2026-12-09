@@ -48,6 +48,7 @@
 "SimonHung/LodeRunner_TotalRecall": "no open-source license",
 "SoftbearStudios/kiomet": "test failed: blank screen",
 "SoftbearStudios/mk48": "test failed: blank screen",
+"StarKnightt/operation-ironhold": "added",
 "Sui-IB/InternalBeyond": "no open-source license",
 "TeamHypersomnia/Hypersomnia": "broken (removed)",
 "Virtastic/OpenTES3": "test failed: the browser could not open it",
@@ -61,7 +62,8 @@
 "game81",
 "game82",
 "game83",
-"game84"
+"game84",
+"game85"
 ],
 "aaron5670/PokeMMO-Online-Realtime-Multiplayer-Game": "engine, tool or tutorial, not a game",
 "abozanona/pacman-contribution-graph": "no open-source license",

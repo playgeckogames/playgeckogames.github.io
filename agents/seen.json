@@ -25,6 +25,7 @@
 "Kaetram/Kaetram-Open": "engine, tool or tutorial, not a game",
 "Kevin-Liu-01/Claude-of-Tanks": "could not read files",
 "Kirilllive/Fifteen_puzzle_maker": "skipped (not a good game)",
+"KrasimirKralev/harvest-hollow": "added",
 "Krypto-etox/hextris-game": "no open-source license",
 "Lallassu/badsanta": "engine, tool or tutorial, not a game",
 "Lallassu/wizardwarz": "engine, tool or tutorial, not a game",
@@ -53,7 +54,8 @@
 "Virtastic/d2-web": "engine, tool or tutorial, not a game",
 "WenyiWU0111/RSIGame": "no index.html (needs building or not a web game)",
 "_last_added": [
-"game78"
+"game78",
+"game79"
 ],
 "aaron5670/PokeMMO-Online-Realtime-Multiplayer-Game": "engine, tool or tutorial, not a game",
 "abozanona/pacman-contribution-graph": "no open-source license",

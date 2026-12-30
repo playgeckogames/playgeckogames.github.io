@@ -1,0 +1,157 @@
+	<!DOCTYPE html>
+<html lang="en">
+<head>
+	
+	<meta charset="utf-8">
+
+	<title>Soccer Bros </title>
+	
+	<meta name="description" content="Online multiplayer soccer! PUT THE BALL IN THE NET!" />
+	<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+	<link rel="shortcut icon" type="image/png" href="./favicon.png">
+	<meta name="Keywords" content="Soccer, Play, Free, Online, Multiplayer, Games, IO, Sports, Scrolling, Friends">
+	<meta name="author" content="Blue Wizard Digital">
+	<link rel="manifest" href="manifest.json">
+
+	
+	<script type="text/javascript" src="./SoccerBros.js?th=135"></script>
+	
+	<script>
+		window.addEventListener ("touchmove", function (event) { event.preventDefault (); }, { capture: false, passive: false });
+		if (typeof window.devicePixelRatio != 'undefined' && window.devicePixelRatio > 2) {
+			var meta = document.getElementById ("viewport");
+			meta.setAttribute ('content', 'width=device-width, initial-scale=' + (2 / window.devicePixelRatio) + ', user-scalable=no');
+		}
+		window.addEventListener('keydown', function(e) {
+  			if( (e.keyCode == 32|| e.keyCode == 38 || e.keyCode == 40) && e.target == document.body) {
+    		e.preventDefault();
+  		}
+		});		
+		var aCo = 'MA';
+	</script>
+	
+	<style>
+		html,body { margin: 0; padding: 0; height: 100%; background: #000000; color: orange; height: 100%; width: 100%; height: 100vh; width: 100vw; margin:0; padding:0;}
+		.body::-webkit-scrollbar { /* WebKit */
+ 			width: 0px;
+		}
+		#openfl-content { background: #000000; width: 100%; height: 100%; }
+		#spinner {
+			-webkit-transform-origin: 50% 50%; 
+			-moz-transform-origin: 50% 50%; 
+			-o-transform-origin: 50% 50%; 
+			transform-origin: 50% 50%;
+			 width: 82px; 
+			 height: 81px;
+			-webkit-animation: spin1 2s infinite linear;
+			-moz-animation: spin1 2s infinite linear;
+			-o-animation: spin1 2s infinite linear;
+			-ms-animation: spin1 2s infinite linear;
+			animation: spin1 2s infinite linear;
+		}
+  	</style>
+
+	<script>
+		// Empty ad-related functions to prevent game crashes
+		function SetupMSNotification() {}
+		function LoadVideo() {}
+		function ShowVideo(theUnitName, forceaip) {
+			// Skip mobile check for simplicity
+			if (typeof Main !== 'undefined' && Main.DoneVideoAd) {
+				Main.DoneVideoAd();
+			}
+		}
+		
+		// Empty Firebase functions
+		function triggerSignIn() {}
+		function saveGameData(gameData) {}
+		function loadGameData() { return ""; }
+		function loadGameDataAsync() {}
+		function signOut() {
+			if (typeof Main !== 'undefined' && Main.SignOutComplete) {
+				Main.SignOutComplete();
+			}
+		}
+		function isUserLoggedIn() { return false; }
+	</script>
+
+</head>
+<body style="overflow:hidden;">
+	<noscript>Enable JavaScript bro!</noscript>
+	<script>   
+		// Simplified localStorage handling without external form submission
+		var aPost = "";
+		var aStorage = localStorage.getItem("/:Globals");
+		var aLen = 0;
+		if(aStorage != null && aStorage.length > 0) {
+			aLen = aStorage.length;
+		}
+		if(aPost.length > aLen) localStorage.setItem("/:Globals", aPost);
+		if(aPost.length > 0 && aPost.length == aLen) localStorage.setItem("/:Globals", aPost);
+	</script>
+
+	<div id="loading" style="position: absolute; z-index: 15; top: 60%; left: 50%; transform: translate(-50%, 0); background: black;">
+			<center><img src="assets/loading4.png"><br/>
+			<img src="assets/fbro.png">
+			<img src="assets/sbro.png">
+			<img src="assets/wbro.png">
+			<img src="assets/bbro.png">
+			</center>
+	</div>
+
+	<div id="game2" style="width: 100%; height: 100%; ">
+		<div id="openfl-content" style="width: calc(100%); float:left;">
+			<script type="text/javascript">
+				lime.embed ("SoccerBros", "openfl-content", 0, 0, { parameters: {} });
+			</script>
+		</div>
+	</div>
+	<script>
+		// Empty ad functions to prevent crashes
+		function refreshTag(theTag) {}
+		function ShowAd0(forceaip) {}
+		function ShowAd1(forceaip) {}
+		function ShowAd2(forceaip) {}
+		function ShowAd3(forceaip) {}
+		function ShowAd4(forceaip) {}
+		function ShowAd6(forceaip) {}
+		function ShowAd7(forceaip) {}
+		function ShowAd8(forceaip) {}
+		function ShowAd9(forceaip) {}
+		function ShowAd10(forceaip) {}
+		function ShowAdBreak() {
+			if (typeof Main !== 'undefined' && Main.DoneInterstitialAd) {
+				Main.DoneInterstitialAd(false);
+			}
+		}
+		function _displayBannerAd(config, forceAipParam) {}
+		
+		// Empty utility functions
+		function right(str, chr) {
+ 			 return str.slice(str.length-chr,str.length);
+		}		
+		function SetCGInviteLink() {}
+		function HideAllAds() {}
+		function EmailSignup() {}
+		function GamePlayStart() {}
+		function GamePlayStop() {}
+		function HappyTime() {}
+		
+		// Empty tracking functions
+		function updateStatus(fromEvent) {}
+		function SendEvent(theEvent, theAction, theParms) {}
+		
+		// Keep scroll handling for game area
+		document.getElementById("openfl-content").addEventListener("wheel", doScroll);
+		function doScroll(event) {
+  			window.scroll(0, window.scrollY + event.deltaY);
+		}
+		
+		// Keep scroll reset interval
+		setInterval( function() { 
+			window.scrollTo(0, 0); 
+		}, 2000 );					
+	</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"8b1d46202ba441f88023c2c8cd924cb1","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

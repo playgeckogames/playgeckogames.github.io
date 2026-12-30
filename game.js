@@ -43,7 +43,9 @@
   });
   const ready = Promise.all([fetch('/games.json', { cache: 'no-cache' }).then(r => r.json()), config]).then(([all]) => {
     const two = (window.GECKO || {}).twoPlayer || [];
-    return all.filter(g => !g.hidden).map(g => {
+    const shown = all.filter(g => !g.hidden);
+    return shown.map((g, i) => {
+      g.new = i >= shown.length - 12;   // New = the 12 games added last (new games go at the end of games.json)
       g.tags = Array.isArray(g.tags) ? g.tags.slice() : [];
       const isTwo = g.category === '2 Player' || two.includes(g.id);
       if (g.category === '2 Player') g.category = 'Action';

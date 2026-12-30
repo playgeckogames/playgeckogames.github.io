@@ -81,7 +81,7 @@
 
   <footer><p>© 2026 GeckoGames, <a href="/privacy-policy/">Privacy policy</a>, <a href="/contact/">Contact</a></p></footer>
 
-  <script src="/game.js"></script>
+  <script src="/game.js?v=2"></script>
   <script>
     /* Games come from games.json. To add a game, add one line there. */
     (function () {
@@ -103,7 +103,7 @@
 
       function renderWall() {
         const today = games[day % games.length];
-        const second = games.filter(g => g.popular && g !== today)[0] || games.find(g => g !== today);
+        const second = window.Gecko.popular.find(g => g !== today) || games.find(g => g !== today);
         const rest = mixed(games.filter(g => g !== today && g !== second)).slice(0, 16);
         const t = rest.map(g => tile(g, { eager: true }));
         t.splice(0, 0, tile(today, { big: true, eager: true, flag: 'Game of the day' }));
@@ -118,7 +118,7 @@
 
       function renderTop() {
         $('rowsTop').innerHTML = row('Continue playing', byId(read('geckoRecent', []))) + row('Your favorites', byId(favs()), 'favorites') +
-          row('Popular', games.filter(g => g.popular), 'popular') + row('New', games.filter(g => g.new).reverse(), 'new');
+          row('Popular', window.Gecko.popular, 'popular') + row('New', games.filter(g => g.new).reverse(), 'new');
         arrows();
       }
       function renderRows() {
@@ -148,7 +148,7 @@
           list = byId(favs()); title = 'Your favorites';
           empty = '<b>No favorites yet</b><p>Press the heart on any game to keep it here.</p><a class="btn go" href="#all">Browse all games</a>';
         } else if (h === 'new') { list = games.filter(g => g.new).reverse(); title = 'New games'; }
-        else if (h === 'popular') { list = games.filter(g => g.popular); title = 'Popular games'; }
+        else if (h === 'popular') { list = window.Gecko.popular; title = 'Popular games'; }
         else if (h === 'all') { list = games; title = 'All games'; }
         else if (h) {
           const c = [...new Set(games.flatMap(g => [g.category, ...g.tags]))].find(c => slug(c) === h);

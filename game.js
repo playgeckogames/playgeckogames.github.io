@@ -49,6 +49,13 @@
       if (isTwo && !g.tags.includes('2 Player')) g.tags.push('2 Player');
       return g;
     });
+  }).then(async games => {
+    // Popular = the 12 games with the most players, best first, from popular.json (made from Google Analytics).
+    // Games marked "popular" in games.json are only used if that list is missing or short.
+    const top = await fetch('/popular.json', { cache: 'no-cache' }).then(r => r.json()).then(d => d.games).catch(() => []);
+    const ranked = top.map(id => games.find(g => g.id === id)).filter(Boolean);
+    window.Gecko.popular = [...new Set([...ranked, ...games.filter(g => g.popular)])].slice(0, 12);
+    return games;
   });
   const inCat = (g, c) => g.category === c || g.tags.includes(c);
 

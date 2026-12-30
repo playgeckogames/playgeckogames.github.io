@@ -1,0 +1,32 @@
+name: Update popular games
+on:
+  schedule:
+    - cron: '23 10 * * *'   # every day at 4:23 in the morning, Honduras time
+  workflow_dispatch:         # adds a "Run workflow" button on the Actions page
+permissions:
+  contents: write
+  pages: write
+jobs:
+  popular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+          filter: blob:none
+      - name: Read the ranking
+        env:
+          RANKING_URL: 'https://script.google.com/macros/s/AKfycbwBVQ7i5cQ9pfgUhsMXNcuOuzt0vmcQioIZ0Eppz1kcSBY-uDSjDypq9tppFQPuzz-xIw/exec'
+        run: node .github/scripts/popular.mjs
+      - name: Save it and refresh the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet popular.json && exit 0
+          git config user.name "GeckoGames bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update popular games" popular.json
+          git pull --rebase origin main
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

@@ -116,6 +116,14 @@ body>.ad-banner{grid-area:ad;padding:20px 24px 0}
 .ad-placeholder{height:0!important;overflow:hidden;margin:0 auto;display:flex;justify-content:center}
 .ad-placeholder:has(iframe,ins,img){height:var(--h,auto)!important}
 .sidebar{flex:none}
+.ad-slot{height:0;overflow:hidden;margin:0 auto}
+.ad-slot.on{width:var(--w);height:var(--h);max-width:100%}
+.ad-slot iframe{display:block;border:0}
+#listView>.ad-slot.on{margin-bottom:24px}
+.list-main{flex:1;min-width:0}
+.list-main .ad-slot.on{margin-top:32px}
+.sidebar .ad-slot{width:0;position:sticky;top:calc(var(--top) + 16px)}
+.sidebar .ad-slot.on{width:var(--w)}
 .sidebar .ad-placeholder{width:0!important}
 .sidebar .ad-placeholder:has(iframe,ins,img){width:160px!important}
 

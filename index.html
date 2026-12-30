@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preload" href="/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin/>
-  <link rel="stylesheet" href="/game.css"/>
+  <link rel="stylesheet" href="/game.css?v=2"/>
 </head>
 <body>
   <header><a class="logo" href="/">Gecko<span>Games</span></a></header>
@@ -40,16 +40,7 @@
     <div id="homeView">
       <div class="wall" id="wall"></div>
       <div class="ad-banner row">
-        <div class="ad-placeholder" style="height:90px;max-width:728px"><script>
-  atOptions = {
-    'key' : 'f54e813ce56ac3213891e9aacc09eac6',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/f54e813ce56ac3213891e9aacc09eac6"></script></div>
+        <div class="ad-slot" data-ad="top"></div>
       </div>
       <div id="rowsTop"></div>
       <div id="rows"></div>
@@ -57,16 +48,7 @@
         <div class="row-head"><h2>All games</h2></div>
         <div class="list-wrap">
           <div class="grid" id="allGrid"></div>
-          <div class="sidebar"><div class="ad-placeholder" style="width:160px;height:600px"><script>
-  atOptions = {
-    'key' : '0f0f4d8c0b701fdf7565ee2e1d0271d5',
-    'format' : 'iframe',
-    'height' : 600,
-    'width' : 160,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/0f0f4d8c0b701fdf7565ee2e1d0271d5"></script></div></div>
+          <div class="sidebar"><div class="ad-slot" data-ad="160x600"></div></div>
         </div>
       </section>
     </div>
@@ -74,8 +56,15 @@
     <!-- Category, favorites and search view -->
     <div id="listView" hidden>
       <div class="view-head"><h2 class="page-title" id="listTitle"></h2><p id="listCount" role="status"></p></div>
-      <div class="grid" id="listGrid"></div>
-      <div class="empty" id="listEmpty" hidden></div>
+      <div class="ad-slot" data-ad="top"></div>
+      <div class="list-wrap">
+        <div class="list-main">
+          <div class="grid" id="listGrid"></div>
+          <div class="empty" id="listEmpty" hidden></div>
+          <div class="ad-slot" data-ad="300x250"></div>
+        </div>
+        <div class="sidebar"><div class="ad-slot" data-ad="160x600"></div></div>
+      </div>
     </div>
   </main>
 
@@ -136,6 +125,39 @@
         });
       }
 
+      /* ---------- ads: every tab on the left counts as its own page ----------
+         Only the view on screen loads ads, so the same ad code is never visible twice. */
+      const ADS = {
+        '728x90': 'f54e813ce56ac3213891e9aacc09eac6',
+        '320x50': '2997d488a08d2cc336253b324fff40b3',
+        '300x250': '2d313686a273da28d88cad6031a533e0',
+        '160x600': '0f0f4d8c0b701fdf7565ee2e1d0271d5'
+      };
+      const WAIT = 30000;   // never replace an ad that has been up for less than 30 seconds
+      let noAds = false;    // an ad blocker or school filter is stopping ads: do not leave gaps
+      function showAds(view, page) {
+        if (view.adPage === page || Date.now() - (view.adTime || 0) < WAIT) return;
+        view.adPage = page; view.adTime = Date.now();
+        view.querySelectorAll('.ad-slot').forEach(slot => {
+          const size = slot.dataset.ad !== 'top' ? slot.dataset.ad : slot.parentNode.clientWidth >= 728 ? '728x90' : '320x50';
+          const [w, h] = size.split('x');
+          slot.textContent = '';
+          if (!slot.parentNode.offsetWidth && getComputedStyle(slot.parentNode).display === 'none') return;   // no side ad on small screens
+          const f = document.createElement('iframe');
+          f.width = w; f.height = h; f.title = 'Advertisement'; f.scrolling = 'no';
+          f.srcdoc = `<!DOCTYPE html><body style="margin:0;overflow:hidden"><script>atOptions={key:'${ADS[size]}',format:'iframe',height:${h},width:${w},params:{}}<\/script><script data-cfasync="false" src="https://bauval.org/22/${ADS[size]}"><\/script>`;
+          slot.style.setProperty('--w', w + 'px'); slot.style.setProperty('--h', h + 'px');
+          slot.classList.toggle('on', !noAds);   // hold the space so the games do not jump while the ad loads
+          slot.append(f);
+          const born = Date.now(), check = setInterval(() => {
+            if (!f.isConnected) return clearInterval(check);
+            let ad = false; try { ad = !!f.contentDocument.querySelector('iframe,ins,img,a'); } catch (e) { ad = true; }
+            if (!ad && Date.now() - born < 6000) return;
+            clearInterval(check); noAds = !ad; slot.classList.toggle('on', ad);
+          }, 250);
+        });
+      }
+
       function route() {
         const q = search.value.trim().toLowerCase(), h = location.hash.slice(1);
         let title = '', list = null, empty = '';
@@ -155,6 +177,7 @@
           if (c) { list = games.filter(g => inCat(g, c)); title = c === 'Other' ? 'Other games' : c + ' games'; }
         }
         $('homeView').hidden = !!list; $('listView').hidden = !list;
+        showAds($(list ? 'listView' : 'homeView'), q ? 'search' : h);
         if (!list) return arrows();
         $('listTitle').textContent = title;
         $('listCount').textContent = list.length ? list.length + (list.length === 1 ? ' game' : ' games') : '';

@@ -1,4 +1,4 @@
-// Updates popular.json with the most played games. Run every day by .github/workflows/popular.yml
+// Updates popular.json with the most played games and yesterday's top game (Game of the day). Run every day by .github/workflows/popular.yml
 import { readFileSync, writeFileSync } from 'node:fs';
 
 let data;
@@ -15,6 +15,8 @@ JSON.parse(readFileSync('games.json', 'utf8')).forEach(g => { ids[g.id] = g.id; 
 const games = [...new Set(data.games.map(n => ids[n]).filter(Boolean))].slice(0, 24);
 if (games.length < 5) { console.log('Only ' + games.length + ' games had players, keeping the old list.'); process.exit(); }
 const old = JSON.parse(readFileSync('popular.json', 'utf8'));
-if (old.games.join() === games.join()) { console.log('Same order as before.'); process.exit(); }
-writeFileSync('popular.json', JSON.stringify({ updated: new Date().toISOString().slice(0, 10), games }, null, 1) + '\n');
-console.log('New order: ' + games.join(' '));
+// Game of the day: the game with the most players yesterday. Nobody played? Keep the last one.
+const day = (data.yesterday || []).map(n => ids[n]).find(Boolean) || old.day;
+if (old.games.join() === games.join() && old.day === day) { console.log('Same order as before.'); process.exit(); }
+writeFileSync('popular.json', JSON.stringify({ updated: new Date().toISOString().slice(0, 10), day, games }, null, 1) + '\n');
+console.log('Game of the day: ' + day + '. Order: ' + games.join(' '));

@@ -70,7 +70,7 @@
 
   <footer><p>© 2026 GeckoGames, <a href="/privacy-policy/">Privacy policy</a>, <a href="/contact/">Contact</a></p></footer>
 
-  <script src="/game.js?v=4"></script>
+  <script src="/game.js?v=5"></script>
   <script>
     /* Games come from games.json. To add a game, add one line there. */
     (function () {
@@ -91,7 +91,7 @@
       }
 
       function renderWall() {
-        const today = games[day % games.length];
+        const today = window.Gecko.ofTheDay;
         const second = window.Gecko.popular.find(g => g !== today) || games.find(g => g !== today);
         const rest = mixed(games.filter(g => g !== today && g !== second)).slice(0, 16);
         const t = rest.map(g => tile(g, { eager: true }));

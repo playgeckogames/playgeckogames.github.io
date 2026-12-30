@@ -9,8 +9,10 @@ for (let i = 1; !data; i++) {
     await new Promise(r => setTimeout(r, 20000));
   }
 }
-const known = new Set(JSON.parse(readFileSync('games.json', 'utf8')).map(g => g.id));
-const games = [...new Set(data.games)].filter(id => known.has(id)).slice(0, 24);
+// The ranking uses the names from the web addresses (stickman-hook); popular.json uses the game ids (game27)
+const ids = {};
+JSON.parse(readFileSync('games.json', 'utf8')).forEach(g => { ids[g.id] = g.id; ids[g.slug || g.id] = g.id; });
+const games = [...new Set(data.games.map(n => ids[n]).filter(Boolean))].slice(0, 24);
 if (games.length < 5) { console.log('Only ' + games.length + ' games had players, keeping the old list.'); process.exit(); }
 const old = JSON.parse(readFileSync('popular.json', 'utf8'));
 if (old.games.join() === games.join()) { console.log('Same order as before.'); process.exit(); }

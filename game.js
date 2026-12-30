@@ -35,6 +35,7 @@
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const name = g => g.title.split(' | ')[0];
+  const url = g => '/games/' + esc(g.slug || g.id) + '/';
 
   /* ---------- game list ---------- */
   const config = window.GECKO ? Promise.resolve() : new Promise(done => {
@@ -78,7 +79,7 @@
     o = o || {};
     const on = favs().includes(g.id), n = esc(name(g));
     const flag = o.flag ? `<span class="flag">${esc(o.flag)}</span>` : g.new ? '<span class="flag">New</span>' : g.tags.includes('2 Player') ? '<span class="flag two">2 Player</span>' : '';
-    return `<${o.el || 'div'} class="tile${o.big ? ' big' : ''}" data-id="${esc(g.id)}"><a href="/games/${esc(g.id)}/"><img src="${esc(src(g.img))}" alt="${n}" width="640" height="360" ${o.eager ? '' : 'loading="lazy"'} referrerpolicy="no-referrer"/><span class="name" aria-hidden="true">${n}</span>${flag}</a><button class="fav" data-fav="${esc(g.id)}" aria-pressed="${on}" aria-label="Favorite ${n}" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon('heart')}</button></${o.el || 'div'}>`;
+    return `<${o.el || 'div'} class="tile${o.big ? ' big' : ''}" data-id="${esc(g.id)}"><a href="${url(g)}"><img src="${esc(src(g.img))}" alt="${n}" width="640" height="360" ${o.eager ? '' : 'loading="lazy"'} referrerpolicy="no-referrer"/><span class="name" aria-hidden="true">${n}</span>${flag}</a><button class="fav" data-fav="${esc(g.id)}" aria-pressed="${on}" aria-label="Favorite ${n}" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon('heart')}</button></${o.el || 'div'}>`;
   }
   // A picture that is missing (or a tiny "no image" placeholder) becomes a tile with the game's name on it
   function noArt(img) {
@@ -130,11 +131,11 @@
     addEventListener('hashchange', mark);
     D.getElementById('randomBtn').onclick = () => ready.then(games => {
       const g = games[Math.floor(Math.random() * games.length)];
-      if (window.Gecko.onRandom) window.Gecko.onRandom(g); else location.href = '/games/' + g.id + '/';
+      if (window.Gecko.onRandom) window.Gecko.onRandom(g); else location.href = url(g);
     });
   }
 
-  window.Gecko = { ready, tile, icon, esc, slug, inCat, name, read, favs };
+  window.Gecko = { ready, tile, icon, esc, slug, inCat, name, url, read, favs };
 
   /* ---------- footer ---------- */
   const foot = D.querySelector('body > footer');

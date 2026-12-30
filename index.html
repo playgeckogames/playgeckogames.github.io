@@ -70,11 +70,11 @@
 
   <footer><p>© 2026 GeckoGames, <a href="/privacy-policy/">Privacy policy</a>, <a href="/contact/">Contact</a></p></footer>
 
-  <script src="/game.js?v=2"></script>
+  <script src="/game.js?v=3"></script>
   <script>
     /* Games come from games.json. To add a game, add one line there. */
     (function () {
-      const { ready, tile, icon, esc, slug, inCat, name, read, favs } = window.Gecko;
+      const { ready, tile, icon, esc, slug, inCat, name, url, read, favs } = window.Gecko;
       const $ = id => document.getElementById(id);
       const search = $('searchBar');
       const day = Math.floor(Date.now() / 864e5);
@@ -189,7 +189,7 @@
       // Random: the gecko runs across the wall and picks a game
       let running = false;
       window.Gecko.onRandom = async g => {
-        const go = () => location.href = '/games/' + g.id + '/';
+        const go = () => location.href = url(g);
         const wall = $('wall');
         if (running) return;
         if ($('homeView').hidden || scrollY > 250 || matchMedia('(prefers-reduced-motion: reduce)').matches) return go();

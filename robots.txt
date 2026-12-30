@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://playgeckogames.github.io/sitemap.xml
+Sitemap: https://playgeckogames.com/sitemap.xml
